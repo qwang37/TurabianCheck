@@ -1,0 +1,79 @@
+# Azure Container Apps 部署配置
+# 使用 Azure CLI 部署：az containerapp create --yaml containerapp.yml
+
+location: eastasia  # 或选择其他区域如 eastus, westeurope
+resourceGroup: turabian-checker-rg
+containerAppName: turabian-checker-app
+environment: turabian-checker-env
+
+properties:
+  managedEnvironmentId: /subscriptions/YOUR_SUBSCRIPTION_ID/resourceGroups/turabian-checker-rg/providers/Microsoft.App/managedEnvironments/turabian-checker-env
+  configuration:
+    activeRevisionsMode: single
+    ingress:
+      external: true
+      targetPort: 8000
+      traffic:
+        - latestRevision: true
+          weight: 100
+      corsPolicy:
+        allowedOrigins:
+          - "*"
+        allowedMethods:
+          - "GET"
+          - "POST"
+          - "PUT"
+          - "DELETE"
+          - "OPTIONS"
+        allowedHeaders:
+          - "*"
+    secrets:
+      - name: flask-secret-key
+        value: YOUR_FLASK_SECRET_KEY_HERE
+    registries:
+      - server: YOUR_ACR_NAME.azurecr.io
+        username: YOUR_ACR_USERNAME
+        passwordSecretRef: acr-password
+  template:
+    containers:
+      - name: turabian-checker
+        image: YOUR_ACR_NAME.azurecr.io/turabian-checker:latest
+        env:
+          - name: FLASK_ENV
+            value: production
+          - name: FLASK_SECRET_KEY
+            secretRef: flask-secret-key
+          - name: PORT
+            value: "8000"
+          - name: PYTHONPATH
+            value: "/app:/app/src"
+        resources:
+          cpu: 0.5
+          memory: 1Gi
+        probes:
+          - type: startup
+            httpGet:
+              path: /status
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          - type: liveness
+            httpGet:
+              path: /status
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          - type: readiness
+            httpGet:
+              path: /status
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+    scale:
+      minReplicas: 0
+      maxReplicas: 10
+      rules:
+        - name: http-scaler
+          http:
+            metadata:
+              concurrentRequests: "10"

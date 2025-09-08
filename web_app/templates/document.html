@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档检查 - Turabian格式校验系统</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="{{ versioned_static('css/document.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- 主要内容区域 -->
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            
+            <!-- 左侧文档显示区域 (3/4) -->
+            <div class="col-9 document-panel">
+                <div class="document-container">
+                    
+                    <!-- 文档头部 -->
+                    <div class="document-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0" id="document-title">{{ filename }}</h5>
+                                <small class="text-muted" id="document-info">Word文档 - {{ file_size }}</small>
+                            </div>
+                            <div class="document-actions">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="back-to-upload">
+                                    <i class="fas fa-arrow-left me-1"></i>
+                                    返回上传
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="download-report" disabled>
+                                    <i class="fas fa-download me-1"></i>
+                                    下载报告
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 文档内容显示区域 -->
+                    <div class="document-body" id="document-content">
+                        {{ document_html|safe }}
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- 右侧错误信息面板 (1/4) -->
+            <div class="col-3 error-panel">
+                <div class="error-container">
+                    
+                    <!-- 问题信息区域 -->
+                    <div class="error-section all-errors expanded">
+                        <div class="section-header">
+                            <h6 class="mb-0">
+                                <i class="fas fa-exclamation-circle text-danger me-2"></i>
+                                问题
+                            </h6>
+                            <small class="text-muted" id="error-count-display">0 个问题</small>
+                        </div>
+                        <div class="error-list" id="all-error-list">
+                            <div class="no-errors text-center text-muted py-4">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <div>正在校验文档...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ versioned_static('js/document.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "system": {
+    "version": "1.0.0",
+    "name": "Turabian格式校验系统",
+    "description": "基于正道福音神学院《中文格式 (Turabian 第九版) 指南》"
+  },
+  "directories": {
+    "input": "./input",
+    "output": "./output",
+    "config": "./config",
+    "logs": "./logs"
+  },
+  "file_monitoring": {
+    "enabled": true,
+    "supported_extensions": [".docx", ".doc"],
+    "ignore_temp_files": true,
+    "temp_file_patterns": ["~$*", "*.tmp", "*.temp"]
+  },
+  "validation": {
+    "strict_mode": false,
+    "auto_detect_document_type": true,
+    "check_all_rules": true,
+    "generate_detailed_report": true,
+    "include_suggestions": true
+  },
+  "output": {
+    "report_format": "txt",
+    "include_timestamp": true,
+    "encoding": "utf-8",
+    "language": "zh-CN"
+  },
+  "logging": {
+    "level": "INFO",
+    "file_name": "turabian_checker.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5
+  },
+  "chinese_processing": {
+    "detect_traditional_simplified": true,
+    "count_fullwidth_chars": true,
+    "validate_punctuation": true
+  }
+}

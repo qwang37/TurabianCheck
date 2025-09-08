@@ -1,0 +1,54 @@
+{
+  "contactAdmin": {
+    "nameFirst": "Your",
+    "nameLast": "Name",
+    "email": "your-email@example.com",
+    "phone": "+1.1234567890",
+    "addressMailing": {
+      "address1": "123 Main Street",
+      "city": "Your City",
+      "state": "Your State",
+      "country": "US",
+      "postalCode": "12345"
+    }
+  },
+  "contactBilling": {
+    "nameFirst": "Your",
+    "nameLast": "Name",
+    "email": "your-email@example.com",
+    "phone": "+1.1234567890",
+    "addressMailing": {
+      "address1": "123 Main Street",
+      "city": "Your City",
+      "state": "Your State",
+      "country": "US",
+      "postalCode": "12345"
+    }
+  },
+  "contactRegistrant": {
+    "nameFirst": "Your",
+    "nameLast": "Name",
+    "email": "your-email@example.com",
+    "phone": "+1.1234567890",
+    "addressMailing": {
+      "address1": "123 Main Street",
+      "city": "Your City",
+      "state": "Your State",
+      "country": "US",
+      "postalCode": "12345"
+    }
+  },
+  "contactTech": {
+    "nameFirst": "Your",
+    "nameLast": "Name",
+    "email": "your-email@example.com",
+    "phone": "+1.1234567890",
+    "addressMailing": {
+      "address1": "123 Main Street",
+      "city": "Your City",
+      "state": "Your State",
+      "country": "US",
+      "postalCode": "12345"
+    }
+  }
+}

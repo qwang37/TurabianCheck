@@ -1,0 +1,4 @@
+python-docx>=0.8.11
+watchdog>=2.1.0
+lxml>=4.6.0
+chardet>=5.0.0

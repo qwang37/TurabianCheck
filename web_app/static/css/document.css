@@ -1,0 +1,499 @@
+/* 文档页面样式 */
+
+/* 全局样式 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 主要布局 */
+.container-fluid {
+    height: 100vh;
+}
+
+.row {
+    height: 100%;
+}
+
+/* 左侧文档面板 (3/4) */
+.document-panel {
+    background-color: white;
+    border-right: 1px solid #e0e0e0;
+    position: relative;
+    overflow: hidden;
+}
+
+.document-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.document-header {
+    padding: 1rem 1.5rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+}
+
+.document-actions .btn {
+    margin-left: 0.5rem;
+}
+
+.document-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1.5rem 1.5rem 1.5rem 4rem;
+    background-color: white;
+    position: relative;
+    min-height: 0;
+    max-height: calc(100vh - 100px);
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* 右侧错误面板 (1/4) */
+.error-panel {
+    background-color: #f8f9fa;
+    overflow-y: auto;
+    position: relative;
+}
+
+.error-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-section {
+    flex-shrink: 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.error-section:last-child {
+    border-bottom: none;
+}
+
+.section-header {
+    padding: 1rem 1.25rem 0.5rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h6 {
+    color: #495057;
+    font-weight: 600;
+}
+
+.error-list {
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.local-errors .error-list {
+    max-height: 400px;
+}
+
+/* 问题区域 */
+.all-errors {
+    flex: 1;
+    min-height: 0;
+}
+
+/* 扩展的问题区域，占满整个右侧空间 */
+.all-errors.expanded {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+}
+
+.all-errors.expanded .error-list {
+    max-height: none;
+    height: calc(100vh - 200px);
+}
+
+.stats-content {
+    padding: 1rem 1.25rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* 错误项样式 */
+.error-item {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid #f1f3f5;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.error-item:hover {
+    background-color: #f8f9fa;
+}
+
+.error-item:last-child {
+    border-bottom: none;
+}
+
+.error-item.active {
+    background-color: #e3f2fd;
+    border-left: 3px solid #007bff;
+}
+
+.error-item.highlighted-issue {
+    background-color: #fff3cd;
+    border-left: 3px solid #ffc107;
+    box-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+.error-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    color: #343a40;
+}
+
+.error-description {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+}
+
+.error-location {
+    font-size: 0.75rem;
+    color: #007bff;
+    font-weight: 500;
+}
+
+.error-suggestion {
+    font-size: 0.75rem;
+    border-left: 2px solid #17a2b8;
+    padding-left: 0.5rem;
+    margin-top: 0.25rem;
+    background-color: rgba(23, 162, 184, 0.1);
+    border-radius: 0 3px 3px 0;
+    padding: 0.25rem 0.5rem;
+}
+
+/* 段落问题指示器 */
+.document-body [data-paragraph-index].has-issues::after {
+    content: "!";
+    position: absolute;
+    right: -15px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background-color: #dc3545;
+    color: white;
+    font-size: 8px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.document-body [data-paragraph-index].has-issues::after:hover {
+    background-color: #c82333;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* 文档内容样式 */
+.document-body h1, .document-body h2, .document-body h3,
+.document-body h4, .document-body h5, .document-body h6 {
+    color: #343a40;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    position: relative;
+}
+
+.document-body h1 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 0.5rem;
+}
+
+.document-body h2 {
+    font-size: 1.3rem;
+    color: #495057;
+}
+
+.document-body h3 {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+.document-body p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #495057;
+    position: relative;
+}
+
+/* 美观的段落标记 */
+.document-body p[data-paragraph-index]::before,
+.document-body h1[data-paragraph-index]::before,
+.document-body h2[data-paragraph-index]::before,
+.document-body h3[data-paragraph-index]::before,
+.document-body h4[data-paragraph-index]::before,
+.document-body h5[data-paragraph-index]::before,
+.document-body h6[data-paragraph-index]::before {
+    content: attr(data-paragraph-index);
+    position: absolute;
+    left: -35px;
+    top: 0;
+    width: 25px;
+    height: 20px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+/* 悬停时的效果 */
+.document-body p[data-paragraph-index]:hover::before,
+.document-body h1[data-paragraph-index]:hover::before,
+.document-body h2[data-paragraph-index]:hover::before,
+.document-body h3[data-paragraph-index]:hover::before,
+.document-body h4[data-paragraph-index]:hover::before,
+.document-body h5[data-paragraph-index]:hover::before,
+.document-body h6[data-paragraph-index]:hover::before {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* 标题的段落标记使用不同颜色 */
+.document-body h1[data-paragraph-index]::before {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+.document-body h2[data-paragraph-index]::before {
+    background: linear-gradient(135deg, #fd7e14, #e8590c);
+    box-shadow: 0 2px 4px rgba(253, 126, 20, 0.2);
+}
+
+.document-body h3[data-paragraph-index]::before {
+    background: linear-gradient(135deg, #20c997, #1aa179);
+    box-shadow: 0 2px 4px rgba(32, 201, 151, 0.2);
+}
+
+.document-body h4[data-paragraph-index]::before,
+.document-body h5[data-paragraph-index]::before,
+.document-body h6[data-paragraph-index]::before {
+    background: linear-gradient(135deg, #6f42c1, #5a32a3);
+    box-shadow: 0 2px 4px rgba(111, 66, 193, 0.2);
+}
+
+/* 活动段落高亮 */
+.document-body p.highlight-paragraph,
+.document-body h1.highlight-paragraph,
+.document-body h2.highlight-paragraph,
+.document-body h3.highlight-paragraph,
+.document-body h4.highlight-paragraph,
+.document-body h5.highlight-paragraph,
+.document-body h6.highlight-paragraph {
+    background-color: rgba(255, 193, 7, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-left: 3px solid #ffc107;
+    transition: all 0.3s ease;
+}
+
+/* 选中段落样式 */
+.document-body p.selected-paragraph,
+.document-body h1.selected-paragraph,
+.document-body h2.selected-paragraph,
+.document-body h3.selected-paragraph,
+.document-body h4.selected-paragraph,
+.document-body h5.selected-paragraph,
+.document-body h6.selected-paragraph {
+    background-color: rgba(0, 123, 255, 0.15);
+    padding: 0.25rem 0.5rem;
+    border-left: 4px solid #007bff;
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* 段落点击交互样式 */
+.document-body p[data-paragraph-index],
+.document-body h1[data-paragraph-index],
+.document-body h2[data-paragraph-index],
+.document-body h3[data-paragraph-index],
+.document-body h4[data-paragraph-index],
+.document-body h5[data-paragraph-index],
+.document-body h6[data-paragraph-index] {
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.document-body p[data-paragraph-index]:hover,
+.document-body h1[data-paragraph-index]:hover,
+.document-body h2[data-paragraph-index]:hover,
+.document-body h3[data-paragraph-index]:hover,
+.document-body h4[data-paragraph-index]:hover,
+.document-body h5[data-paragraph-index]:hover,
+.document-body h6[data-paragraph-index]:hover {
+    background-color: rgba(248, 249, 250, 0.8);
+}
+
+/* 选中段落标题栏样式 */
+.selected-paragraph-header {
+    background-color: rgba(0, 123, 255, 0.05);
+    border: 1px solid rgba(0, 123, 255, 0.2);
+    border-radius: 6px;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.selected-paragraph-header .btn {
+    border: none;
+    background: transparent;
+    opacity: 0.6;
+}
+
+.selected-paragraph-header .btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+
+.document-body table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.document-body table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.document-body ul, .document-body ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+.document-body li {
+    margin-bottom: 0.25rem;
+}
+
+/* 无错误状态 */
+.no-errors {
+    padding: 2rem 1rem;
+}
+
+.no-errors i {
+    font-size: 2rem;
+    color: #28a745;
+    margin-bottom: 0.5rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .col-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .col-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        z-index: 1050;
+        transition: right 0.3s ease;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    }
+    
+    .col-3.show {
+        right: 0;
+    }
+    
+    .document-body {
+        padding: 1rem;
+    }
+}
+
+/* 滚动条样式 */
+.error-list::-webkit-scrollbar,
+.document-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.error-list::-webkit-scrollbar-track,
+.document-body::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+.error-list::-webkit-scrollbar-thumb,
+.document-body::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.error-list::-webkit-scrollbar-thumb:hover,
+.document-body::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
+
+/* 隐藏意外显示的属性文本行 */
+.document-body p {
+    white-space: pre-line;
+}
+
+.document-body p:empty::after {
+    content: "";
+    display: none;
+}
+

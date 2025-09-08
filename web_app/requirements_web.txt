@@ -1,0 +1,19 @@
+# 基础依赖（继承自原有系统）
+python-docx>=0.8.11
+watchdog>=2.1.0
+lxml>=4.6.0
+chardet>=5.0.0
+
+# Web应用依赖
+Flask>=2.3.3
+Flask-CORS>=4.0.0
+Werkzeug>=2.3.7
+mammoth>=1.6.0  # Word转HTML
+Jinja2>=3.1.2
+
+# 异步和性能
+gunicorn>=21.2.0  # 生产部署服务器
+
+# 工具库 - 使用内置模块，无需额外安装
+# uuid  # 使用内置模块
+# datetime  # 使用内置模块

@@ -1,0 +1,200 @@
+{
+  "document_types": {
+    "term_paper": "学期报告",
+    "thesis": "毕业论文"
+  },
+  "page_layout": {
+    "paper_size": {
+      "width_inches": 8.5,
+      "height_inches": 11.0,
+      "description": "必须使用Letter size (8.5×11英寸)，不得使用A4"
+    },
+    "margins": {
+      "cover_page": {
+        "top_inches": 1.5,
+        "bottom_inches": 1.5,
+        "left_inches": 1.5,
+        "right_inches": 1.0,
+        "description": "封面页边距要求"
+      },
+      "content_pages": {
+        "top_inches": 1.0,
+        "bottom_inches": 1.0,
+        "left_inches": 1.5,
+        "right_inches": 1.0,
+        "description": "正文页边距要求"
+      }
+    },
+    "page_numbers": {
+      "position": "bottom_center",
+      "distance_from_bottom_inches": 0.5,
+      "front_matter_style": "roman_lowercase",
+      "main_content_style": "arabic",
+      "font": "Times New Roman",
+      "font_size": 12,
+      "description": "页码格式要求"
+    }
+  },
+  "fonts": {
+    "chinese_traditional": {
+      "name": "PMingLiU",
+      "display_name": "新细明体",
+      "description": "中文繁体字体"
+    },
+    "chinese_simplified": {
+      "name": "SimSun",
+      "display_name": "微软宋体", 
+      "description": "中文简体字体"
+    },
+    "english_numbers": {
+      "name": "Times New Roman",
+      "description": "英文、数字、罗马数字字体"
+    },
+    "main_text_size": 12,
+    "footnote_size": 10,
+    "description": "字体规范要求"
+  },
+  "line_spacing": {
+    "main_content": {
+      "multiple": 1.25,
+      "description": "正文行距为1.25倍行高"
+    },
+    "footnotes": {
+      "type": "single",
+      "description": "脚注使用单倍行距"
+    },
+    "long_quotes": {
+      "type": "single", 
+      "description": "长引文使用单倍行距"
+    }
+  },
+  "paragraph_formatting": {
+    "chinese_indent": {
+      "first_line_chars": 2,
+      "description": "中文段落首行缩进2个全形字"
+    },
+    "english_indent": {
+      "first_line_inches": 0.5,
+      "description": "英文段落首行缩进0.5英寸"
+    },
+    "thesis_layout": {
+      "lines_per_page": 30,
+      "chars_per_line": 32,
+      "description": "毕业论文每页30行，每行32字"
+    }
+  },
+  "headings": {
+    "content_title": {
+      "font_size": 16,
+      "bold": true,
+      "alignment": "center",
+      "distance_from_top_inches": 1.0,
+      "description": "内容标题（如目录、序言等）",
+      "examples": ["谨献文", "目录", "附图一览表", "序言", "摘要"]
+    },
+    "chapter_title": {
+      "font_size": 16,
+      "bold": true,
+      "alignment": "center", 
+      "distance_from_top_inches": 2.0,
+      "description": "章标题",
+      "examples": ["第一章", "附录", "参考书目"]
+    },
+    "section_title": {
+      "font_size": 14,
+      "bold": true,
+      "alignment": "center",
+      "description": "节标题",
+      "examples": ["各种摘要", "各节标题"]
+    },
+    "paragraph_headings": {
+      "font_size": 12,
+      "bold": true,
+      "hierarchy": ["I.", "A.", "1.", "a)", "(1)", "(a)", "i)"],
+      "description": "段落标题层次"
+    }
+  },
+  "document_structure": {
+    "term_paper": {
+      "required_sections": [
+        {"name": "封面", "type": "cover"},
+        {"name": "目录", "type": "toc"},
+        {"name": "绪论", "type": "introduction"},
+        {"name": "本论", "type": "main_content"},
+        {"name": "结论", "type": "conclusion"},
+        {"name": "参考书目", "type": "bibliography"}
+      ]
+    },
+    "thesis": {
+      "required_sections": [
+        {"name": "封面", "type": "title_page"},
+        {"name": "核准书", "type": "approval"},
+        {"name": "谨献文", "type": "dedication"},
+        {"name": "目录", "type": "toc"},
+        {"name": "摘要", "type": "abstract"},
+        {"name": "第一章 绪论", "type": "introduction"},
+        {"name": "本论章节", "type": "main_content"},
+        {"name": "结论", "type": "conclusion"},
+        {"name": "附录", "type": "appendix"},
+        {"name": "参考书目", "type": "bibliography"},
+        {"name": "作者简历", "type": "cv"}
+      ]
+    }
+  },
+  "citations": {
+    "short_quotes": {
+      "max_lines": 4,
+      "chinese_markers": ["「", "」"],
+      "nested_markers": ["『", "』"],
+      "description": "4行以内的短引文格式"
+    },
+    "long_quotes": {
+      "min_lines": 5,
+      "indent_chars": 2,
+      "no_quote_marks": true,
+      "line_spacing": "single",
+      "description": "5行以上的长引文格式"
+    },
+    "ellipsis": {
+      "chinese": "……",
+      "chinese_position": "middle",
+      "english": "...",
+      "english_position": "bottom",
+      "description": "省略号格式"
+    }
+  },
+  "footnotes": {
+    "font_size": 10,
+    "font_size_difference": -2,
+    "indent_inches": 0.5,
+    "numbering": {
+      "restart_each_chapter": true,
+      "style": "arabic"
+    },
+    "spacing": {
+      "between_footnotes": "single_line",
+      "before_footnote_text": 0,
+      "after_footnote_text": "auto"
+    },
+    "description": "脚注格式要求"
+  },
+  "tables_figures": {
+    "table_title_position": "above",
+    "figure_title_position": "below", 
+    "numbering_format": "表一.1",
+    "font_size": 12,
+    "font_weight": "bold",
+    "continuation_marker": "(续)",
+    "note_format": "註：说明内容",
+    "description": "表格和图示格式"
+  },
+  "bibliography": {
+    "chinese_first": true,
+    "chinese_sorting": "stroke_count",
+    "english_sorting": "alphabetical",
+    "chinese_hanging_indent_chars": 2,
+    "english_hanging_indent_inches": 0.5,
+    "line_spacing": "single_with_space_between_entries",
+    "description": "参考书目格式"
+  }
+}
